@@ -17,7 +17,12 @@ namespace ScheduleSync.Presentation.WinForms
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            // TODO: consider switching to ThrowException with event
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+
             Application.Run(new MainForm());
         }
+
     }
 }
