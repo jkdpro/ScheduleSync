@@ -13,7 +13,7 @@ namespace ScheduleSync.Infrastructure.Tristar
     public sealed class TristarApiClient
     {
         private static readonly HttpClient SharedHttpClient = new HttpClient();
-        private static readonly Uri DefaultStopsEndpoint = new Uri("https://api.zdiz.gdynia.pl/gtfs/stops");
+        private static readonly Uri DefaultStopsEndpoint = new Uri("https://api.zdiz.gdynia.pl/pt/stops");
 
         private readonly HttpClient _httpClient;
         private readonly Uri _stopsEndpoint;

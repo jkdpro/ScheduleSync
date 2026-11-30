@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Runtime.Serialization;
 
 namespace ScheduleSync.Infrastructure.Tristar.Models
@@ -5,43 +6,75 @@ namespace ScheduleSync.Infrastructure.Tristar.Models
     [DataContract]
     public class Stop
     {
-        [DataMember(Name = "stop_id")]
+        // The API returns coordinates as JSON strings, so they are kept as raw text and exposed as numbers.
+        [DataMember(Name = "stopLat")]
+        private string _stopLatitudeText;
+
+        [DataMember(Name = "stopLon")]
+        private string _stopLongitudeText;
+
+        [DataMember(Name = "stopId")]
         public int StopId { get; set; }
 
-        [DataMember(Name = "stop_name")]
+        [DataMember(Name = "stopCode")]
+        public string StopCode { get; set; }
+
+        [DataMember(Name = "stopName")]
         public string StopName { get; set; }
 
-        [DataMember(Name = "stop_desc")]
+        [DataMember(Name = "stopDesc")]
         public string StopDescription { get; set; }
 
-        [DataMember(Name = "stop_lat")]
-        public double StopLatitude { get; set; }
+        public double? StopLatitude
+        {
+            get { return ParseCoordinate(_stopLatitudeText); }
+            set { _stopLatitudeText = FormatCoordinate(value); }
+        }
 
-        [DataMember(Name = "stop_lon")]
-        public double StopLongitude { get; set; }
+        public double? StopLongitude
+        {
+            get { return ParseCoordinate(_stopLongitudeText); }
+            set { _stopLongitudeText = FormatCoordinate(value); }
+        }
 
-        [DataMember(Name = "zone_id")]
+        [DataMember(Name = "zoneId")]
         public string ZoneId { get; set; }
 
-        [DataMember(Name = "stop_url")]
+        [DataMember(Name = "stopURL")]
         public string StopUrl { get; set; }
 
-        [DataMember(Name = "location_type")]
+        [DataMember(Name = "locationType")]
         public string LocationType { get; set; }
 
-        [DataMember(Name = "parent_station")]
+        [DataMember(Name = "parentStation")]
         public string ParentStation { get; set; }
 
-        [DataMember(Name = "stop_timezone")]
+        [DataMember(Name = "stopTimezone")]
         public string StopTimezone { get; set; }
 
-        [DataMember(Name = "wheelchair_boarding")]
+        [DataMember(Name = "wheelchairBoarding")]
         public string WheelchairBoarding { get; set; }
 
-        [DataMember(Name = "ticket_zone_border")]
-        public int TicketZoneBorder { get; set; }
+        [DataMember(Name = "ticketZoneBorder")]
+        public int? TicketZoneBorder { get; set; }
 
-        [DataMember(Name = "on_demand")]
-        public int OnDemand { get; set; }
+        [DataMember(Name = "onDemand")]
+        public int? OnDemand { get; set; }
+
+        private static double? ParseCoordinate(string text)
+        {
+            double value;
+            if (double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value))
+            {
+                return value;
+            }
+
+            return null;
+        }
+
+        private static string FormatCoordinate(double? value)
+        {
+            return value.HasValue ? value.Value.ToString("R", CultureInfo.InvariantCulture) : null;
+        }
     }
 }

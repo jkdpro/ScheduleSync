@@ -71,6 +71,7 @@ namespace ScheduleSync.Presentation.WinForms.Forms
         private void SetStopColumnHeaders()
         {
             SetColumnHeader("StopId", "ID");
+            SetColumnHeader("StopCode", "Kod");
             SetColumnHeader("StopName", "Nazwa");
             SetColumnHeader("StopDescription", "Opis");
             SetColumnHeader("StopLatitude", "Szerokość geograficzna");
