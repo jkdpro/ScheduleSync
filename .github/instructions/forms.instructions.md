@@ -15,4 +15,4 @@ applyTo: "**/*Form*.cs"
 
 - ALWAYS embed all GUI event handler code in try block.
 - Per default, catch `Exception` and log it using ScheduleSync.Presentation.WinForms.Misc.AppHelper.HandleException.
-	- This can be overriden after confirming with the developer, when specific exception handling would be beneficial (e.g. when exceptions could be logged to memo outuput).
+	- This can be overridden after confirming with the developer, when specific exception handling would be beneficial (e.g. when exceptions could be logged to memo output).
