@@ -4,13 +4,13 @@
 
 Read and store locally the stop list from the Tristar API.
 
-## Iteration 1
+## [DONE] Iteration 1
 
 ### Requirements
 
-1.1 Create a simple testing window to display button "Pobierz przystanki" (English: "Retrieve stops") which would be accessible from the main form.
-1.2 Create infrastructure code to retrieve the stop list from the Tristar API to relevant POCO model classes.
-1.3 Provide a simple display of the retrieved stop list in the testing window, e.g. in a ListBox or DataGridView.
+1.1 [DONE]Create a simple testing window to display button "Pobierz przystanki" (English: "Retrieve stops") which would be accessible from the main form.
+1.2 [DONE]Create infrastructure code to retrieve the stop list from the Tristar API to relevant POCO model classes.
+1.3 [DONE]Provide a simple display of the retrieved stop list in the testing window, e.g. in a ListBox or DataGridView.
 
 ### Clarifications
 
