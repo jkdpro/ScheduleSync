@@ -3,6 +3,10 @@ using System.Net;
 
 namespace ScheduleSync.Infrastructure.Tristar
 {
+
+    // TODO: Design question here - should we have a parent exception for all exceptions inside the solution? 
+    // This particular exception inherits from Exception directly. It may happen that other exeptions would take benefit of inheriting from other system or library-related exceptions.
+
     public sealed class TristarApiException : Exception
     {
         public TristarApiException(Uri requestUri, HttpStatusCode statusCode, string reasonPhrase, string responseBody)
