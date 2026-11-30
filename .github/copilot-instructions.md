@@ -29,6 +29,7 @@
 - Follow any applicable instructions in `.github/instructions`.
 - Follow existing naming conventions and patterns. Keep new code testable and loosely coupled where practical, but do not add abstractions solely for hypothetical future architecture.
 - GUI interface is Polish while coding is in English. Use English for code, comments, and documentation, and Polish for user-facing text in the GUI.
+- Each class should be placed in a separate file named after the class.
 
 ## Specification workflow
 

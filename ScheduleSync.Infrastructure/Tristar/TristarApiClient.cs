@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Net;
 using System.Net.Http;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
@@ -73,25 +72,5 @@ namespace ScheduleSync.Infrastructure.Tristar
                 }
             }
         }
-    }
-
-    public sealed class TristarApiException : Exception
-    {
-        public TristarApiException(Uri requestUri, HttpStatusCode statusCode, string reasonPhrase, string responseBody)
-            : base("The Tristar API returned HTTP " + (int)statusCode + " " + reasonPhrase + ".")
-        {
-            RequestUri = requestUri;
-            StatusCode = statusCode;
-            ReasonPhrase = reasonPhrase;
-            ResponseBody = responseBody;
-        }
-
-        public Uri RequestUri { get; private set; }
-
-        public HttpStatusCode StatusCode { get; private set; }
-
-        public string ReasonPhrase { get; private set; }
-
-        public string ResponseBody { get; private set; }
     }
 }
