@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ScheduleSync.Infrastructure.Tristar;
 using ScheduleSync.Infrastructure.Tristar.Models;
+using ScheduleSync.Presentation.WinForms.Misc;
 
 namespace ScheduleSync.Presentation.WinForms.Forms
 {
@@ -22,12 +23,12 @@ namespace ScheduleSync.Presentation.WinForms.Forms
 
         private async void retrieveStopsButton_Click(object sender, EventArgs e)
         {
-            retrieveStopsButton.Enabled = false;
-            stopsGrid.DataSource = null;
-            AppendLog("Wysłano zapytanie do " + _tristarApiClient.StopsEndpoint);
-
             try
             {
+                retrieveStopsButton.Enabled = false;
+                stopsGrid.DataSource = null;
+                AppendLog("Wysłano zapytanie do " + _tristarApiClient.StopsEndpoint);
+
                 IList<Stop> stops = await _tristarApiClient.GetStopsAsync();
                 stopsGrid.DataSource = stops;
                 SetStopColumnHeaders();
@@ -41,18 +42,22 @@ namespace ScheduleSync.Presentation.WinForms.Forms
                 {
                     AppendLog("Treść odpowiedzi: " + exception.ResponseBody);
                 }
+                AppHelper.HandleException(exception);
             }
             catch (HttpRequestException exception)
             {
                 AppendLog("Błąd połączenia z API: " + exception.Message);
+                AppHelper.HandleException(exception);
             }
             catch (SerializationException exception)
             {
                 AppendLog("Nie udało się odczytać odpowiedzi API: " + exception.Message);
+                AppHelper.HandleException(exception);
             }
-            catch (TaskCanceledException)
+            catch (TaskCanceledException exception)
             {
                 AppendLog("Zapytanie do API przekroczyło limit czasu.");
+                AppHelper.HandleException(exception);
             }
             finally
             {
