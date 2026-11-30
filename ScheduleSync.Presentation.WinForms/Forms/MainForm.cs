@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ScheduleSync.Presentation.WinForms
+namespace ScheduleSync.Presentation.WinForms.Forms
 {
     public partial class MainForm : Form
     {

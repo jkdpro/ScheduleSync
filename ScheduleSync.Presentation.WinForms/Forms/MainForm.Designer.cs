@@ -1,4 +1,4 @@
-﻿namespace ScheduleSync.Presentation.WinForms
+﻿namespace ScheduleSync.Presentation.WinForms.Forms
 {
     partial class MainForm
     {

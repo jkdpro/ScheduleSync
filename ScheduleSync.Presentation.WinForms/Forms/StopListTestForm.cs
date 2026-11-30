@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using ScheduleSync.Infrastructure.Tristar;
 using ScheduleSync.Infrastructure.Tristar.Models;
 
-namespace ScheduleSync.Presentation.WinForms
+namespace ScheduleSync.Presentation.WinForms.Forms
 {
     public partial class StopListTestForm : Form
     {
