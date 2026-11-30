@@ -26,12 +26,13 @@ Read and store locally the stop list from the Tristar API.
 	- *Answer:* Add a new button to the main form; rename Form1 to MainForm.
 - Q.1.5 [SOLVED] What behavior should users see while retrieval is in progress or when the API request fails?
 	- *Answer:* Initially, show progress such as "Wysłano zapytanie do [URL]" and display responses, statuses, and errors in Polish in a memo or similar control. Refine the details through follow-up chat and code changes.
-- Q.1.6 [OPEN] What is the correct unauthenticated request URL for retrieving the stops collection? The local PDF lists the GTFS stop fields but does not identify this request URL.
+- Q.1.6 [SOLVED] What is the correct unauthenticated request URL for retrieving the stops collection?
+	- *Answer:* The local PDF lists `http://api.zdiz.gdynia.pl/pt/stops` on page 12. Its HTTPS equivalent returned the public JSON array without authentication. See the [endpoint findings](../../resources/tristar/stop-list-endpoint-findings.md).
 
 #### Remarks
 
 - R.1.1 [SOLVED] The API resource index link has been corrected to point to the downloaded Tristar API PDF, as confirmed by the user.
-- R.1.2 [OPEN] The provisional endpoint `https://api.zdiz.gdynia.pl/gtfs/stops` returned HTTP 401 to an unauthenticated GET during implementation, conflicting with the clarification that no authentication is required. Stop retrieval remains unverified until the correct public endpoint/access is confirmed.
+- R.1.2 [OPEN] The provisional endpoint `https://api.zdiz.gdynia.pl/gtfs/stops` returns HTTP 401. The documented public endpoint is `/pt/stops`, but the application still uses the provisional URL and its model does not match the observed JSON. Stop retrieval through the application remains unverified.
 
 ## Iteration 2
 

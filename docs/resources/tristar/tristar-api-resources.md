@@ -19,3 +19,5 @@ To avoid duplicating research, document relevant findings in English-language Ma
 Add links to these files in the `## Supplementary files list` section below. Agents must not modify any other part of this file.
 
 ## Supplementary files list
+
+- [Stop-list endpoint and authorization findings](./stop-list-endpoint-findings.md)
