@@ -25,43 +25,46 @@ namespace ScheduleSync.Presentation.WinForms.Forms
         {
             try
             {
-                retrieveStopsButton.Enabled = false;
-                stopsGrid.DataSource = null;
-                AppendLog("Wysłano zapytanie do " + _tristarApiClient.StopsEndpoint);
-
-                IList<Stop> stops = await _tristarApiClient.GetStopsAsync();
-                stopsGrid.DataSource = stops;
-                SetStopColumnHeaders();
-                AppendLog("Odpowiedź: HTTP 200 OK.");
-                AppendLog("Pobrano przystanków: " + stops.Count + ".");
-            }
-            catch (TristarApiException exception)
-            {
-                AppendLog("Błąd odpowiedzi API: HTTP " + (int)exception.StatusCode + " " + exception.ReasonPhrase + ".");
-                if (!string.IsNullOrWhiteSpace(exception.ResponseBody))
+                try
                 {
-                    AppendLog("Treść odpowiedzi: " + exception.ResponseBody);
+                    retrieveStopsButton.Enabled = false;
+                    stopsGrid.DataSource = null;
+                    AppendLog("Wysłano zapytanie do " + _tristarApiClient.StopsEndpoint);
+
+                    IList<Stop> stops = await _tristarApiClient.GetStopsAsync();
+                    stopsGrid.DataSource = stops;
+                    SetStopColumnHeaders();
+                    AppendLog("Odpowiedź: HTTP 200 OK.");
+                    AppendLog("Pobrano przystanków: " + stops.Count + ".");
                 }
-                AppHelper.HandleException(exception);
+                catch (TristarApiException exception)
+                {
+                    AppendLog("Błąd odpowiedzi API: HTTP " + (int)exception.StatusCode + " " + exception.ReasonPhrase + ".");
+                    if (!string.IsNullOrWhiteSpace(exception.ResponseBody))
+                    {
+                        AppendLog("Treść odpowiedzi: " + exception.ResponseBody);
+                    }
+                }
+                catch (HttpRequestException exception)
+                {
+                    AppendLog("Błąd połączenia z API: " + exception.Message);
+                }
+                catch (SerializationException exception)
+                {
+                    AppendLog("Nie udało się odczytać odpowiedzi API: " + exception.Message);
+                }
+                catch (TaskCanceledException exception)
+                {
+                    AppendLog("Zapytanie do API przekroczyło limit czasu.");
+                }
+                finally
+                {
+                    retrieveStopsButton.Enabled = true;
+                }
             }
-            catch (HttpRequestException exception)
+            catch (Exception exception)
             {
-                AppendLog("Błąd połączenia z API: " + exception.Message);
-                AppHelper.HandleException(exception);
-            }
-            catch (SerializationException exception)
-            {
-                AppendLog("Nie udało się odczytać odpowiedzi API: " + exception.Message);
-                AppHelper.HandleException(exception);
-            }
-            catch (TaskCanceledException exception)
-            {
-                AppendLog("Zapytanie do API przekroczyło limit czasu.");
-                AppHelper.HandleException(exception);
-            }
-            finally
-            {
-                retrieveStopsButton.Enabled = true;
+                Misc.AppHelper.HandleException(exception);
             }
         }
 
