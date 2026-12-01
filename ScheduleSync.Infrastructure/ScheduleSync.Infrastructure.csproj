@@ -40,7 +40,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Tristar\Models\Stop.cs" />
+    <Compile Include="Tristar\Models\TristarDtoStop.cs" />
     <Compile Include="Tristar\TristarApiClient.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tristar\TristarApiException.cs" />

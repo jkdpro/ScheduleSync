@@ -49,7 +49,7 @@ namespace ScheduleSync.Infrastructure.Tristar
             get { return _stopsEndpoint; }
         }
 
-        public async Task<IList<Stop>> GetStopsAsync()
+        public async Task<IList<TristarDtoStop>> GetStopsAsync()
         {
             using (HttpResponseMessage response = await _httpClient.GetAsync(_stopsEndpoint).ConfigureAwait(false))
             {
@@ -61,8 +61,8 @@ namespace ScheduleSync.Infrastructure.Tristar
 
                 using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(responseBody)))
                 {
-                    DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(List<Stop>));
-                    List<Stop> stops = serializer.ReadObject(stream) as List<Stop>;
+                    DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(List<TristarDtoStop>));
+                    List<TristarDtoStop> stops = serializer.ReadObject(stream) as List<TristarDtoStop>;
                     if (stops == null)
                     {
                         throw new SerializationException("The Tristar stops response was not a JSON array.");

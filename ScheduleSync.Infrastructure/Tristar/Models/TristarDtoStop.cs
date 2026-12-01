@@ -3,8 +3,8 @@ using System.Runtime.Serialization;
 
 namespace ScheduleSync.Infrastructure.Tristar.Models
 {
-    [DataContract]
-    public class Stop
+    [DataContract(Name = "Stop")]
+    public class TristarDtoStop
     {
         // The API returns coordinates as JSON strings, so they are kept as raw text and exposed as numbers.
         [DataMember(Name = "stopLat")]

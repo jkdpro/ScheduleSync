@@ -30,7 +30,7 @@ namespace ScheduleSync.Presentation.WinForms.Forms
                     retrieveStopsButton.Enabled = false;
                     stopsGrid.DataSource = null;
                     AppendLog("Inicjalizacja");
-                    IList<Stop> stops = await _tristarApiClient.GetStopsAsync();
+                    IList<TristarDtoStop> stops = await _tristarApiClient.GetStopsAsync();
                     AppendLog("Wysłano zapytanie do " + _tristarApiClient.StopsEndpoint);
                     stopsGrid.DataSource = stops;
                     SetStopColumnHeaders();
