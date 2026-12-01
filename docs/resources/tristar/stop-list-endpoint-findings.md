@@ -24,9 +24,15 @@ Simply replacing the URL is insufficient. The current `Stop` model uses snake_ca
 | `stopCode`, `stopName`, `stopDesc`, `stopLat`, `stopLon`, `zoneId`, `stopTimezone` | strings |
 | `stopURL`, `locationType`, `parentStation`, `wheelchairBoarding`, `ticketZoneBorder` | null in all returned records |
 
-For example, `stopLat` and `stopLon` were strings rather than JSON numbers; `ticketZoneBorder` was null rather than a non-nullable integer. `stopCode` was present but has no corresponding property in the current model, whereas `on_demand` is listed in the PDF and present in the model but no `onDemand` field was observed in the response. Null-only observations do not prove that these fields are always null or rule out future values. The PDF's field table is not an exact JSON contract.
+For example, `stopLat` and `stopLon` were strings rather than JSON numbers; `ticketZoneBorder` was null rather than a non-nullable integer. `stopCode` was present but had no corresponding property in the model at the time of the investigation; it is now mapped by `StopCode`. Conversely, `on_demand` is listed in the PDF and present in the model but no `onDemand` field was observed in the response. Null-only observations do not prove that these fields are always null or rule out future values. The PDF's field table is not an exact JSON contract.
 
 A future implementation should map the actual JSON field names, retain all returned fields, handle observed string coordinates and nullable values without silently manufacturing values, and explicitly decide how to represent fields absent from the response. Verify deserialization and the grid with real or representative JSON, including Polish text and nulls. The currently running application has not been changed or verified end-to-end in this investigation.
+
+## JSON fields absent from the Tristar stops table
+
+Comparing the observed `/pt/stops` fields above with the static `stops` field table on page 2 of the local PDF identifies one extra field: `stopCode`. It was observed as a JSON string on 2026-11-30, but neither `stopCode` nor a corresponding `stop_code` is listed in that table. The other observed fields have apparent counterparts in the table, despite differences in naming and value types. This comparison is limited to the recorded snapshot and the PDF's stops table; it is not a guarantee of the complete or future JSON schema, nor does it establish whether `stopCode` is mandatory or what all possible values mean.
+
+The secondary [GTFS stops reference](https://gtfs.org/documentation/schedule/reference/#stopstxt) defines a `stop_code` field, but its existence there does not establish that Tristar's JSON field has identical semantics or requiredness. The current model maps `stopCode` to the `string` property `StopCode`.
 
 ## Requiredness in the documentation
 

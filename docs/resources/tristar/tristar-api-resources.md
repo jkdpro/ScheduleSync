@@ -18,6 +18,11 @@ As a supplementary resource you can use GTFS reference documentation available a
 To avoid duplicating research, document relevant findings in English-language Markdown files in the `docs/resources/tristar` directory.
 Add links to these files in the `## Supplementary files list` section below. Agents must not modify any other part of this file.
 
+Provided documentation is not fully accurate.
+Undocumented JSON fields may be returned by the API or required values may be missing from the response.
+When coding, please assume real JSON responses as the source of truth and use documentation to grab additional context.
+Please log in supplementary files any discrepancies between the documentation and the observed JSON responses or between primary and supplementary documentation.
+
 ## Supplementary files list
 
 - [Stop-list endpoint and authorization findings](./stop-list-endpoint-findings.md)
