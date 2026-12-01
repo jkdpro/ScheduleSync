@@ -28,6 +28,12 @@ For example, `stopLat` and `stopLon` were strings rather than JSON numbers; `tic
 
 A future implementation should map the actual JSON field names, retain all returned fields, handle observed string coordinates and nullable values without silently manufacturing values, and explicitly decide how to represent fields absent from the response. Verify deserialization and the grid with real or representative JSON, including Polish text and nulls. The currently running application has not been changed or verified end-to-end in this investigation.
 
+## Requiredness in the documentation
+
+The local PDF, page 2, labels `stop_id`, `stop_name`, `stop_desc`, `stop_lat` and `stop_lon` as `GTFS / tak` (required). It labels `zone_id`, `stop_url`, `location_type`, `parent_station`, `stop_timezone` and `wheelchair_boarding` as `GTFS / nie` (optional); `ticket_zone_border` and `on_demand` are labeled `GMV / tak`. In particular, the PDF supports treating the static dataset's `stop_id` as required.
+
+In `Stop.cs`, `StopId` is the only non-nullable value-type mapped property (`int`); the nullable coordinates and integer fields use nullable value types. The API snapshot had a numeric `stopId` in every record, consistent with the PDF's required `stop_id`. However, the PDF describes the static dataset, not a formal JSON-schema contract: the same snapshot had `ticketZoneBorder` null in every record and no `onDemand` field, despite the PDF's required labels for the corresponding static fields. Thus the document supports `stop_id` requiredness, but does not prove that every PDF-required field is always present/non-null in the live JSON response. Also, a C# `int` does not validate JSON member presence; a missing `stopId` can deserialize to the default value unless separately checked.
+
 ## Alternative feed
 
 The producer also serves `https://api.zdiz.gdynia.pl/pt/gtfs.zip`, independently listed by [Transitland](https://www.transit.land/data/feeds/f-ztm~gdynia/versions/c5cbdcfd78d11b69210e04434964eea55211949c). An unauthenticated download on 2026-11-30 contained `stops.txt` with 1,144 records; this is a ZIP of GTFS text files, not the JSON response required by the present client. It is an alternative data source, not a drop-in URL replacement.
