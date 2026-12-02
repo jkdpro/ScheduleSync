@@ -111,25 +111,18 @@ Read and store locally the stop list from the Tristar API.
 - Q.2.12 [PARTIALLY SOLVED] For a nonempty stop name that does not end in a space and exactly two digits, should the whole snapshot fail, or should the name be retained unchanged? Should surrounding whitespace be trimmed before checking the suffix, and what if removing it leaves an empty group name? Is the intended example `Gdynia Dworzec Główny PKP 01` -> `Gdynia Dworzec Główny PKP`?
     - The intended example is confirmed, stop names are trimmed before processing, and missing or too-short names fail the sync and are logged.
     - Remaining: Decide whether a nonempty, sufficiently long name without the required suffix fails validation or is retained unchanged.
-- Q.2.13 [PARTIALLY SOLVED] When a stop changes group or municipality, how should old and destination groups be handled? Can groups be renamed?
-    - *answer*: There is no group rename; groups can only be created and soft-deleted. Unused groups should be soft-deleted as specified in requirement 2.2.
-      - The old group remains active while any active stop references it, and an inactive group is reactivated when active stops reference it (Q.2.8). 
-	  - Remaining: if a stop is regrouped to a derived name/zone that already has a group, should that group be reused/reactivated or should regrouping create a new `InternalId` as described in Q.2.5? The composite unique constraint permits only one group per derived name and zone.
-		- *answer* : If a stop is regrouped to a derived name/zone that already has a group, that group should be reused/reactivated; regrouping should not create a new `InternalId`. 
-- Q.2.14 [PARTIALLY SOLVED] How should non-development database configuration and an incompatible existing `ScheduleSync` database be handled?
-	- *answer*: Add a TODO in code for non-development configuration. For now use `localhost\SQLEXPRESS` with Windows integrated authentication. If `ScheduleSync` already exists but does not match, propose a schema migration for explicit approval; do not apply it automatically.
-	- Remaining: What should happen if the proposed migration is destructive or cannot safely preserve existing data?
-	  - *answer*: at current stage of the project this is acceptable; please add TODO in the code to handle this situation in the future, e.g. by prompting the user to terminate migration
+- Q.2.13 [SOLVED] When a stop changes group or municipality, how should old and destination groups be handled? Can groups be renamed?
+	- *answer*: Groups are not renamed; they can only be created and soft-deleted. Unused groups are soft-deleted as specified in requirement 2.2. The old group remains active while any active stop references it, and an inactive group is reactivated when active stops reference it (Q.2.8). If the destination derived name/zone already has a group, reuse/reactivate it rather than creating a new `InternalId`.
+- Q.2.14 [SOLVED] How should non-development database configuration and an incompatible existing `ScheduleSync` database be handled?
+	- *answer*: Add a TODO in code for non-development configuration. For now use `localhost\SQLEXPRESS` with Windows integrated authentication. If `ScheduleSync` already exists but does not match, propose a schema migration for explicit approval; do not apply it automatically. At the current project stage, a potentially destructive or data-loss migration is acceptable, but add a TODO to handle this more safely in the future, for example by prompting the user to terminate the migration.
 - Q.2.15 [SOLVED] How should the test window choose the save flag, and what should it display after retrieval/save outcomes?
 	- *answer*: Add a `bool` parameter to the retrieval method and a checkbox in the test window to select its value. When saving is disabled, still retrieve and validate the API snapshot but leave the database unchanged. After success or failure, show persisted records in the grid and Polish progress, counts, and errors in the existing memo. If the database cannot be read, show an error indicating that it could not be read.
 - Q.2.16 [SOLVED] Must the sync lock cover all application instances sharing the same database? Should it include API retrieval and validation, and should a failed or crashed process release the lock automatically?
     - *answer*: The lock must coordinate all application instances sharing the database. It need not cover API retrieval or validation for now; add a TODO in code. A failed or crashed process must release the lock automatically.
 - Q.2.17 [SOLVED] What should happen for an empty API response, and how should the UI report it?
     - *answer*: Do not sync an empty API response; add a TODO in code for a warning/error message. The database must remain unchanged, including when saving is disabled.
-- Q.2.18 [PARTIALLY SOLVED] Which casing should be stored when source group or zone names compare equal under the case-insensitive, accent-sensitive matching rule but differ in case or surrounding whitespace?
-    - Q.2.6 confirms trimming before processing `ZoneId` and case-insensitive, accent-sensitive comparisons.
-    - Remaining: Specify which source spelling/casing is persisted when values compare equal.
-	  - *answer*: no specific requirement as such situations should not occur; if they do, persist the first value encountered in the API snapshot and log a warning (or add a TODO if warning infrastructure is unavailable).
+- Q.2.18 [SOLVED] Which casing should be stored when source group or zone names compare equal under the case-insensitive, accent-sensitive matching rule but differ in case or surrounding whitespace?
+	- Q.2.6 confirms trimming before processing `ZoneId` and case-insensitive, accent-sensitive comparisons. Trim values first; if normalized values compare equal but differ in casing, persist the first trimmed value encountered in the API snapshot and log a warning (or add a TODO if warning infrastructure is unavailable).
 - Q.2.19 [PARTIALLY SOLVED] How should overlength stop values be handled, and in what order should stop-group names be derived?
     - *answer*: Put null for a `StopCode` longer than 20 characters; add a TODO for warning support. Truncate overlength `StopName`/`StopGroupName` values to 100 characters and log a warning (or add a TODO if warning infrastructure is unavailable); do not reject the snapshot.
     - Remaining: For `StopName` longer than 100 characters, derive and validate the group name from the full trimmed source name before truncation, or from the truncated value? The latter could remove the required two-digit suffix.
@@ -142,8 +135,8 @@ Read and store locally the stop list from the Tristar API.
 
 - R.2.1 [OPEN] The infrastructure project currently has no EF package or database configuration. Implementing 2.3 requires adding EF6; no package or project has been added during this analysis.
 - R.2.2 [SOLVED] In the 2026-12-01 live snapshot, all 1,151 stop names ended in a space and two digits, but eight names derived by removing those three characters had more than one `zoneId`. This is a snapshot, not an API guarantee. See the [API findings](../../resources/tristar/stop-list-endpoint-findings.md#potential-stop-relationships). Q.2.4 resolves the collision using a composite uniqueness constraint.
-- R.2.3 [SOLVED] Q.2.5 confirms removal of the final space and two-digit suffix, and requirement 2.1 now has a matching example. Q.2.8 clarifies that soft deletion depends on active references, and requirement 2.2 now reflects that rule. The separate group-reuse/new-ID issue remains open in Q.2.13.
-- R.2.4 [SOLVED] Q.2.13 records the sole remaining group-regrouping ambiguity: whether to reuse an existing matching group or create a new ID. This remark adds no separate unresolved issue.
+- R.2.3 [SOLVED] Q.2.5 confirms removal of the final space and two-digit suffix, and requirement 2.1 now has a matching example. Q.2.8 clarifies that soft deletion depends on active references, and requirement 2.2 now reflects that rule. Q.2.13 resolves regrouping by reusing/reactivating an existing matching group.
+- R.2.4 [SOLVED] Q.2.13 specifies that regrouping reuses/reactivates an existing group with the destination name and zone; no separate group-regrouping ambiguity remains.
 - R.2.5 [SOLVED] Q.2.15 specifies a checkbox to select the save flag and requires the grid to show persisted records.
 
 
