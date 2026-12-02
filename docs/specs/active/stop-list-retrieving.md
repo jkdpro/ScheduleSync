@@ -113,10 +113,13 @@ Read and store locally the stop list from the Tristar API.
     - Remaining: Decide whether a nonempty, sufficiently long name without the required suffix fails validation or is retained unchanged.
 - Q.2.13 [PARTIALLY SOLVED] When a stop changes group or municipality, how should old and destination groups be handled? Can groups be renamed?
     - *answer*: There is no group rename; groups can only be created and soft-deleted. Unused groups should be soft-deleted as specified in requirement 2.2.
-    - The old group remains active while any active stop references it, and an inactive group is reactivated when active stops reference it (Q.2.8). Remaining: if a stop is regrouped to a derived name/zone that already has a group, should that group be reused/reactivated or should regrouping create a new `InternalId` as described in Q.2.5? The composite unique constraint permits only one group per derived name and zone.
+      - The old group remains active while any active stop references it, and an inactive group is reactivated when active stops reference it (Q.2.8). 
+	  - Remaining: if a stop is regrouped to a derived name/zone that already has a group, should that group be reused/reactivated or should regrouping create a new `InternalId` as described in Q.2.5? The composite unique constraint permits only one group per derived name and zone.
+		- *answer* : If a stop is regrouped to a derived name/zone that already has a group, that group should be reused/reactivated; regrouping should not create a new `InternalId`. 
 - Q.2.14 [PARTIALLY SOLVED] How should non-development database configuration and an incompatible existing `ScheduleSync` database be handled?
 	- *answer*: Add a TODO in code for non-development configuration. For now use `localhost\SQLEXPRESS` with Windows integrated authentication. If `ScheduleSync` already exists but does not match, propose a schema migration for explicit approval; do not apply it automatically.
 	- Remaining: What should happen if the proposed migration is destructive or cannot safely preserve existing data?
+	  - *answer*: at current stage of the project this is acceptable; please add TODO in the code to handle this situation in the future, e.g. by prompting the user to terminate migration
 - Q.2.15 [SOLVED] How should the test window choose the save flag, and what should it display after retrieval/save outcomes?
 	- *answer*: Add a `bool` parameter to the retrieval method and a checkbox in the test window to select its value. When saving is disabled, still retrieve and validate the API snapshot but leave the database unchanged. After success or failure, show persisted records in the grid and Polish progress, counts, and errors in the existing memo. If the database cannot be read, show an error indicating that it could not be read.
 - Q.2.16 [SOLVED] Must the sync lock cover all application instances sharing the same database? Should it include API retrieval and validation, and should a failed or crashed process release the lock automatically?
@@ -126,6 +129,7 @@ Read and store locally the stop list from the Tristar API.
 - Q.2.18 [PARTIALLY SOLVED] Which casing should be stored when source group or zone names compare equal under the case-insensitive, accent-sensitive matching rule but differ in case or surrounding whitespace?
     - Q.2.6 confirms trimming before processing `ZoneId` and case-insensitive, accent-sensitive comparisons.
     - Remaining: Specify which source spelling/casing is persisted when values compare equal.
+	  - *answer*: no specific requirement as such situations should not occur; if they do, persist the first value encountered in the API snapshot and log a warning (or add a TODO if warning infrastructure is unavailable).
 - Q.2.19 [PARTIALLY SOLVED] How should overlength stop values be handled, and in what order should stop-group names be derived?
     - *answer*: Put null for a `StopCode` longer than 20 characters; add a TODO for warning support. Truncate overlength `StopName`/`StopGroupName` values to 100 characters and log a warning (or add a TODO if warning infrastructure is unavailable); do not reject the snapshot.
     - Remaining: For `StopName` longer than 100 characters, derive and validate the group name from the full trimmed source name before truncation, or from the truncated value? The latter could remove the required two-digit suffix.
