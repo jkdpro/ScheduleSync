@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ScheduleSync.Presentation.WinForms.Forms;
 
 namespace ScheduleSync.Presentation.WinForms
 {
@@ -16,7 +17,12 @@ namespace ScheduleSync.Presentation.WinForms
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+
+            // TODO: consider switching to ThrowException with event
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+
+            Application.Run(new MainForm());
         }
+
     }
 }
