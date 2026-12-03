@@ -4,6 +4,7 @@ namespace ScheduleSync.Presentation.WinForms.Forms
     {
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.Button retrieveStopsButton;
+        private System.Windows.Forms.CheckBox saveStopsCheckBox;
         private System.Windows.Forms.DataGridView stopsGrid;
         private System.Windows.Forms.TextBox logTextBox;
         private System.Windows.Forms.SplitContainer contentSplitContainer;
@@ -20,6 +21,7 @@ namespace ScheduleSync.Presentation.WinForms.Forms
         private void InitializeComponent()
         {
             this.retrieveStopsButton = new System.Windows.Forms.Button();
+            this.saveStopsCheckBox = new System.Windows.Forms.CheckBox();
             this.stopsGrid = new System.Windows.Forms.DataGridView();
             this.logTextBox = new System.Windows.Forms.TextBox();
             this.contentSplitContainer = new System.Windows.Forms.SplitContainer();
@@ -40,6 +42,16 @@ namespace ScheduleSync.Presentation.WinForms.Forms
             this.retrieveStopsButton.Text = "Pobierz przystanki";
             this.retrieveStopsButton.UseVisualStyleBackColor = true;
             this.retrieveStopsButton.Click += new System.EventHandler(this.retrieveStopsButton_Click);
+            // 
+            // saveStopsCheckBox
+            // 
+            this.saveStopsCheckBox.AutoSize = true;
+            this.saveStopsCheckBox.Location = new System.Drawing.Point(166, 17);
+            this.saveStopsCheckBox.Name = "saveStopsCheckBox";
+            this.saveStopsCheckBox.Size = new System.Drawing.Size(143, 19);
+            this.saveStopsCheckBox.TabIndex = 1;
+            this.saveStopsCheckBox.Text = "Zapisz w bazie danych";
+            this.saveStopsCheckBox.UseVisualStyleBackColor = true;
             // 
             // stopsGrid
             // 
@@ -78,7 +90,7 @@ namespace ScheduleSync.Presentation.WinForms.Forms
             this.contentSplitContainer.Panel2.Controls.Add(this.logTextBox);
             this.contentSplitContainer.Size = new System.Drawing.Size(760, 358);
             this.contentSplitContainer.SplitterDistance = 238;
-            this.contentSplitContainer.TabIndex = 1;
+            this.contentSplitContainer.TabIndex = 2;
             // 
             // StopListTestForm
             // 
@@ -86,6 +98,7 @@ namespace ScheduleSync.Presentation.WinForms.Forms
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(784, 422);
             this.Controls.Add(this.contentSplitContainer);
+            this.Controls.Add(this.saveStopsCheckBox);
             this.Controls.Add(this.retrieveStopsButton);
             this.MinimumSize = new System.Drawing.Size(600, 350);
             this.Name = "StopListTestForm";

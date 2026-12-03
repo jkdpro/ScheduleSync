@@ -40,10 +40,27 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Persistence\Entities\Stop.cs" />
+    <Compile Include="Persistence\Exceptions\ScheduleSyncDatabaseBusyException.cs" />
+    <Compile Include="Persistence\Database\ScheduleSyncDatabaseInitializer.cs" />
+    <Compile Include="Persistence\Exceptions\ScheduleSyncDatabaseMigrationRequiredException.cs" />
+    <Compile Include="Persistence\Database\ScheduleSyncDbContext.cs" />
+    <Compile Include="Persistence\Database\ScheduleSyncDbMigrationsConfiguration.cs" />
+    <Compile Include="Persistence\Models\StopGridItem.cs" />
+    <Compile Include="Persistence\Entities\StopGroup.cs" />
+    <Compile Include="Persistence\Services\StopListSyncService.cs" />
+    <Compile Include="Persistence\Exceptions\StopSnapshotValidationException.cs" />
+    <Compile Include="Persistence\Entities\StopStatus.cs" />
+    <Compile Include="Persistence\Models\StopSyncResult.cs" />
+    <Compile Include="Persistence\Entities\TarifZone.cs" />
     <Compile Include="Tristar\Models\TristarDtoStop.cs" />
     <Compile Include="Tristar\TristarApiClient.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tristar\TristarApiException.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Directory.Build.targets" />
+    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

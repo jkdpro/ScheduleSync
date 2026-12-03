@@ -4,20 +4,20 @@ using System.Net.Http;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ScheduleSync.Infrastructure.Persistence;
 using ScheduleSync.Infrastructure.Tristar;
-using ScheduleSync.Infrastructure.Tristar.Models;
 using ScheduleSync.Presentation.WinForms.Misc;
 
 namespace ScheduleSync.Presentation.WinForms.Forms
 {
     public partial class StopListTestForm : Form
     {
-        private readonly TristarApiClient _tristarApiClient;
+        private readonly StopListSyncService _stopListSyncService;
 
         public StopListTestForm()
         {
             InitializeComponent();
-            _tristarApiClient = new TristarApiClient();
+            _stopListSyncService = new StopListSyncService();
             AppendLog("Gotowe do pobrania listy przystanków.");
         }
 
@@ -25,47 +25,99 @@ namespace ScheduleSync.Presentation.WinForms.Forms
         {
             try
             {
-                try
+                retrieveStopsButton.Enabled = false;
+                saveStopsCheckBox.Enabled = false;
+                stopsGrid.DataSource = null;
+                AppendLog("Rozpoczęto pobieranie listy przystanków.");
+
+                IProgress<string> progress = new Progress<string>(AppendLog);
+                StopSyncResult result = await _stopListSyncService.RetrieveAndSyncAsync(saveStopsCheckBox.Checked, progress);
+                AppendLog("Odpowiedź API: HTTP 200 OK.");
+                if (result.EmptySnapshot)
                 {
-                    retrieveStopsButton.Enabled = false;
-                    stopsGrid.DataSource = null;
-                    AppendLog("Inicjalizacja");
-                    IList<TristarDtoStop> stops = await _tristarApiClient.GetStopsAsync();
-                    AppendLog("Wysłano zapytanie do " + _tristarApiClient.StopsEndpoint);
-                    stopsGrid.DataSource = stops;
-                    SetStopColumnHeaders();
-                    AppendLog("Odpowiedź: HTTP 200 OK.");
-                    AppendLog("Pobrano przystanków: " + stops.Count + ".");
+                    AppendLog("Odpowiedź API jest pusta. Synchronizacja nie została wykonana.");
                 }
-                catch (TristarApiException exception)
+                else
                 {
-                    AppendLog("Błąd odpowiedzi API: HTTP " + (int)exception.StatusCode + " " + exception.ReasonPhrase + ".");
-                    if (!string.IsNullOrWhiteSpace(exception.ResponseBody))
+                    AppendLog("Poprawnie zweryfikowano przystanków: " + result.ReceivedCount + ".");
+                    if (result.Saved)
                     {
-                        AppendLog("Treść odpowiedzi: " + exception.ResponseBody);
+                        AppendLog("Dodano: " + result.AddedCount + ", zaktualizowano: " + result.UpdatedCount +
+                            ", reaktywowano: " + result.ReactivatedCount + ", dezaktywowano: " + result.DeactivatedCount + ".");
+                    }
+                    else
+                    {
+                        AppendLog("Zapis do bazy danych był wyłączony; dane lokalne nie zostały zmienione.");
                     }
                 }
-                catch (HttpRequestException exception)
+            }
+            catch (TristarApiException exception)
+            {
+                AppendLog("Błąd odpowiedzi API: HTTP " + (int)exception.StatusCode + " " + exception.ReasonPhrase + ".");
+                if (!string.IsNullOrWhiteSpace(exception.ResponseBody))
                 {
-                    AppendLog("Błąd połączenia z API: " + exception.Message);
+                    AppendLog("Treść odpowiedzi: " + exception.ResponseBody);
                 }
-                catch (SerializationException exception)
-                {
-                    AppendLog("Nie udało się odczytać odpowiedzi API: " + exception.Message);
-                }
-                catch (TaskCanceledException exception)
-                {
-                    AppendLog("Zapytanie do API przekroczyło limit czasu.");
-                }
-                finally
-                {
-                    retrieveStopsButton.Enabled = true;
-                }
+            }
+            catch (HttpRequestException exception)
+            {
+                AppendLog("Błąd połączenia z API: " + exception.Message);
+            }
+            catch (SerializationException exception)
+            {
+                AppendLog("Nie udało się odczytać odpowiedzi API: " + exception.Message);
+            }
+            catch (StopSnapshotValidationException exception)
+            {
+                AppendLog("Nieprawidłowa odpowiedź API; baza danych nie została zmieniona. " + exception.Message);
+            }
+            catch (ScheduleSyncDatabaseBusyException)
+            {
+                AppendLog("Nie można rozpocząć synchronizacji: trwa już inna synchronizacja.");
+            }
+            catch (TaskCanceledException)
+            {
+                AppendLog("Zapytanie do API przekroczyło limit czasu.");
             }
             catch (Exception exception)
             {
-                Misc.AppHelper.HandleException(exception);
+                AppendLog("Błąd synchronizacji: " + exception.Message);
+                AppHelper.HandleException(exception);
             }
+            finally
+            {
+                try
+                {
+                    IList<StopGridItem> persistedStops = await _stopListSyncService.GetPersistedStopsAsync();
+                    stopsGrid.DataSource = persistedStops;
+                    SetStopColumnHeaders();
+                    AppendLog("Wczytano z bazy " + persistedStops.Count + " przystanków (aktywnych: " +
+                        CountActiveStops(persistedStops) + ").");
+                }
+                catch (Exception exception)
+                {
+                    stopsGrid.DataSource = null;
+                    AppendLog("Nie udało się odczytać lokalnej bazy danych: " + exception.Message);
+                    AppHelper.HandleException(exception);
+                }
+
+                saveStopsCheckBox.Enabled = true;
+                retrieveStopsButton.Enabled = true;
+            }
+        }
+
+        private static int CountActiveStops(IList<StopGridItem> stops)
+        {
+            int count = 0;
+            foreach (StopGridItem stop in stops)
+            {
+                if (stop.Status == StopStatus.Active)
+                {
+                    count++;
+                }
+            }
+
+            return count;
         }
 
         private void SetStopColumnHeaders()
@@ -73,17 +125,12 @@ namespace ScheduleSync.Presentation.WinForms.Forms
             SetColumnHeader("StopId", "ID");
             SetColumnHeader("StopCode", "Kod");
             SetColumnHeader("StopName", "Nazwa");
-            SetColumnHeader("StopDescription", "Opis");
             SetColumnHeader("StopLatitude", "Szerokość geograficzna");
             SetColumnHeader("StopLongitude", "Długość geograficzna");
-            SetColumnHeader("ZoneId", "Strefa");
-            SetColumnHeader("StopUrl", "Adres przystanku");
-            SetColumnHeader("LocationType", "Typ lokalizacji");
-            SetColumnHeader("ParentStation", "Stacja nadrzędna");
-            SetColumnHeader("StopTimezone", "Strefa czasowa");
-            SetColumnHeader("WheelchairBoarding", "Dostęp dla wózków");
-            SetColumnHeader("TicketZoneBorder", "Granica strefy taryfowej");
-            SetColumnHeader("OnDemand", "Na żądanie");
+            SetColumnHeader("StopGroupName", "Grupa przystanków");
+            SetColumnHeader("TarifZoneName", "Strefa taryfowa");
+            SetColumnHeader("Status", "Status");
+            SetColumnHeader("UpdatedAt", "Ostatnia aktualizacja");
         }
 
         private void SetColumnHeader(string columnName, string headerText)
