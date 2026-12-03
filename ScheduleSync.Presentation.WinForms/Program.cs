@@ -25,10 +25,34 @@ namespace ScheduleSync.Presentation.WinForms
             // TODO: consider switching to ThrowException with event
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
 
-            // TODO: (1) consider moving, this is not elegant (2) let user confirm db creation operations
+            // TODO: Preview migration operations and allow the user to cancel individual destructive changes.
             try
             {
-                StopDatabaseInitializer.Initialize();
+                ScheduleSyncDatabaseInitializer.Initialize();
+            }
+            catch (ScheduleSyncDatabaseMigrationRequiredException)
+            {
+                DialogResult result = MessageBox.Show(
+                    "Wykryto niezgodny schemat bazy ScheduleSync. Wymagana jest migracja, która może spowodować utratę danych. Czy zastosować ją teraz?",
+                    "Wymagana migracja bazy danych",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+                if (result != DialogResult.Yes)
+                {
+                    return;
+                }
+
+                try
+                {
+                    ScheduleSyncDatabaseInitializer.Initialize(true);
+                }
+                catch (Exception migrationException)
+                {
+                    AppHelper.HandleException(new InvalidOperationException(
+                        "Nie udało się przeprowadzić migracji bazy danych. Aplikacja zostanie zamknięta. " + migrationException.Message,
+                        migrationException));
+                    return;
+                }
             }
             catch (Exception exception)
             {

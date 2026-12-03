@@ -3,15 +3,15 @@ using System.Data.Entity;
 
 namespace ScheduleSync.Infrastructure.Persistence
 {
-    public sealed class StopDbContext : DbContext
+    public sealed class ScheduleSyncDbContext : DbContext
     {
-        static StopDbContext()
+        static ScheduleSyncDbContext()
         {
             // Runs once per application domain; startup explicitly initializes the database instead of EF.
-            Database.SetInitializer<StopDbContext>(null);
+            Database.SetInitializer<ScheduleSyncDbContext>(null);
         }
 
-        public StopDbContext()
+        public ScheduleSyncDbContext()
             : base("name=ScheduleSync")
         {
         }

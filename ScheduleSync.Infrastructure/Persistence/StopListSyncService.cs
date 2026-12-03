@@ -78,7 +78,7 @@ namespace ScheduleSync.Infrastructure.Persistence
         {
             return Task.Run<IList<StopGridItem>>(() =>
             {
-                using (StopDbContext context = new StopDbContext())
+                using (ScheduleSyncDbContext context = new ScheduleSyncDbContext())
                 {
                     return context.Stops
                         .AsNoTracking()
@@ -195,12 +195,12 @@ namespace ScheduleSync.Infrastructure.Persistence
 
         private static void SavePreparedStops(IList<PreparedStop> preparedStops, StopSyncResult result)
         {
-            using (StopDbContext context = new StopDbContext())
+            using (ScheduleSyncDbContext context = new ScheduleSyncDbContext())
             {
                 using (DbContextTransaction transaction = context.Database.BeginTransaction(IsolationLevel.Serializable))
                 {
                     AcquireSyncLock(context);
-                    StopDatabaseInitializer.ValidateSchema(context);
+                    ScheduleSyncDatabaseInitializer.ValidateSchema(context);
 
                     DateTime updatedAt = context.Database.SqlQuery<DateTime>(
                         "SELECT CONVERT(datetime2(3), GETDATE())").Single();
@@ -342,7 +342,7 @@ namespace ScheduleSync.Infrastructure.Persistence
             }
         }
 
-        private static void AcquireSyncLock(StopDbContext context)
+        private static void AcquireSyncLock(ScheduleSyncDbContext context)
         {
             using (DbCommand command = context.Database.Connection.CreateCommand())
             {
@@ -356,7 +356,7 @@ namespace ScheduleSync.Infrastructure.Persistence
                 int result = Convert.ToInt32(command.ExecuteScalar(), CultureInfo.InvariantCulture);
                 if (result < 0)
                 {
-                    throw new StopDatabaseBusyException();
+                    throw new ScheduleSyncDatabaseBusyException();
                 }
             }
         }

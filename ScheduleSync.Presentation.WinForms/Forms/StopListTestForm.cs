@@ -71,7 +71,7 @@ namespace ScheduleSync.Presentation.WinForms.Forms
             {
                 AppendLog("Nieprawidłowa odpowiedź API; baza danych nie została zmieniona. " + exception.Message);
             }
-            catch (StopDatabaseBusyException)
+            catch (ScheduleSyncDatabaseBusyException)
             {
                 AppendLog("Nie można rozpocząć synchronizacji: trwa już inna synchronizacja.");
             }

@@ -2,9 +2,9 @@ using System;
 
 namespace ScheduleSync.Infrastructure.Persistence
 {
-    public sealed class StopDatabaseBusyException : Exception
+    public sealed class ScheduleSyncDatabaseBusyException : Exception
     {
-        public StopDatabaseBusyException()
+        public ScheduleSyncDatabaseBusyException()
             : base("Another stop-list synchronization is already in progress.")
         {
         }

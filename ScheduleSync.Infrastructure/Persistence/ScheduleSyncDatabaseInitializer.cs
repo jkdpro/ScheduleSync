@@ -2,17 +2,18 @@ using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Data.Entity;
+using System.Data.Entity.Migrations;
 using System.Linq;
 
 namespace ScheduleSync.Infrastructure.Persistence
 {
-    public static class StopDatabaseInitializer
+    public static class ScheduleSyncDatabaseInitializer
     {
         private const string NameCollation = "Polish_100_CI_AS";
 
-        public static void Initialize()
+        public static void Initialize(bool applySchemaMigration = false)
         {
-            using (StopDbContext context = new StopDbContext())
+            using (ScheduleSyncDbContext context = new ScheduleSyncDbContext())
             {
                 SqlConnectionStringBuilder connectionString = new SqlConnectionStringBuilder(context.Database.Connection.ConnectionString);
                 string databaseName = connectionString.InitialCatalog;
@@ -40,25 +41,42 @@ namespace ScheduleSync.Infrastructure.Persistence
                     }
 
                     bool databaseCreated = context.Database.CreateIfNotExists();
-                    using (DbContextTransaction transaction = context.Database.BeginTransaction(IsolationLevel.Serializable))
+                    if (databaseCreated)
                     {
-                        if (databaseCreated)
+                        using (DbContextTransaction transaction = context.Database.BeginTransaction(IsolationLevel.Serializable))
                         {
-                            InitializeSchema(context);
+                            EnsureRequiredSchema(context);
+                            transaction.Commit();
                         }
-                        else
+                    }
+                    else if (!IsSchemaCompatible(context))
+                    {
+                        if (!applySchemaMigration)
                         {
-                            ValidateSchema(context);
+                            throw new ScheduleSyncDatabaseMigrationRequiredException();
                         }
 
-                        transaction.Commit();
+                        ApplySchemaMigration(context);
                     }
                 }
             }
         }
 
-        private static void InitializeSchema(StopDbContext context)
+        private static void EnsureRequiredSchema(ScheduleSyncDbContext context)
         {
+            context.Database.ExecuteSqlCommand(
+                "IF EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'[dbo].[StopGroups]') AND name = N'UX_StopGroups_StopGroupName_TarifZoneInternalId') " +
+                "DROP INDEX [UX_StopGroups_StopGroupName_TarifZoneInternalId] ON [dbo].[StopGroups];");
+            context.Database.ExecuteSqlCommand(
+                "IF EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'[dbo].[TarifZones]') AND name = N'UX_TarifZones_TarifZoneName') " +
+                "DROP INDEX [UX_TarifZones_TarifZoneName] ON [dbo].[TarifZones];");
+            context.Database.ExecuteSqlCommand(
+                "IF OBJECT_ID(N'[dbo].[CK_Stops_Status]', N'C') IS NOT NULL ALTER TABLE [dbo].[Stops] DROP CONSTRAINT [CK_Stops_Status]; " +
+                "IF OBJECT_ID(N'[dbo].[CK_StopGroups_Status]', N'C') IS NOT NULL ALTER TABLE [dbo].[StopGroups] DROP CONSTRAINT [CK_StopGroups_Status]; " +
+                "IF OBJECT_ID(N'[dbo].[CK_TarifZones_Status]', N'C') IS NOT NULL ALTER TABLE [dbo].[TarifZones] DROP CONSTRAINT [CK_TarifZones_Status];");
+            context.Database.ExecuteSqlCommand(
+                "UPDATE [dbo].[StopGroups] SET [StopGroupName] = LEFT([StopGroupName], 100) WHERE LEN([StopGroupName]) > 100; " +
+                "UPDATE [dbo].[TarifZones] SET [TarifZoneName] = LEFT([TarifZoneName], 50) WHERE LEN([TarifZoneName]) > 50;");
             context.Database.ExecuteSqlCommand(
                 "ALTER TABLE [dbo].[StopGroups] ALTER COLUMN [StopGroupName] nvarchar(100) COLLATE " + NameCollation + " NOT NULL;");
             context.Database.ExecuteSqlCommand(
@@ -75,7 +93,20 @@ namespace ScheduleSync.Infrastructure.Persistence
                 "ALTER TABLE [dbo].[TarifZones] ADD CONSTRAINT [CK_TarifZones_Status] CHECK ([Status] IN (N'ACTV', N'INAC'));");
         }
 
-        internal static void ValidateSchema(StopDbContext context)
+        private static void ApplySchemaMigration(ScheduleSyncDbContext context)
+        {
+            DbMigrator migrator = new DbMigrator(new ScheduleSyncDbMigrationsConfiguration());
+            migrator.Update();
+
+            using (DbContextTransaction transaction = context.Database.BeginTransaction(IsolationLevel.Serializable))
+            {
+                EnsureRequiredSchema(context);
+                ValidateSchema(context);
+                transaction.Commit();
+            }
+        }
+
+        internal static bool IsSchemaCompatible(ScheduleSyncDbContext context)
         {
             int collations = context.Database.SqlQuery<int>(
                 "SELECT COUNT(*) FROM sys.columns c INNER JOIN sys.tables t ON c.object_id = t.object_id " +
@@ -95,12 +126,14 @@ namespace ScheduleSync.Infrastructure.Persistence
                 "SELECT COUNT(*) FROM sys.check_constraints WHERE name IN ('CK_Stops_Status', 'CK_StopGroups_Status', 'CK_TarifZones_Status')").Single();
             bool modelCompatible = context.Database.CompatibleWithModel(false);
 
-            if (collations != 2 || uniqueIndexes != 2 || statusConstraints != 3 || !modelCompatible)
+            return collations == 2 && uniqueIndexes == 2 && statusConstraints == 3 && modelCompatible;
+        }
+
+        internal static void ValidateSchema(ScheduleSyncDbContext context)
+        {
+            if (!IsSchemaCompatible(context))
             {
-                // TODO: Require explicit user confirmation before applying any future schema migration.
-                throw new InvalidOperationException(
-                    "The existing ScheduleSync database schema is incompatible with the required stop-list schema. " +
-                    "A schema migration must be proposed and explicitly approved; no migration was applied.");
+                throw new ScheduleSyncDatabaseMigrationRequiredException();
             }
         }
     }

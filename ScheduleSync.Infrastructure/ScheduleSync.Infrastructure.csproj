@@ -41,9 +41,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Persistence\Stop.cs" />
-    <Compile Include="Persistence\StopDatabaseBusyException.cs" />
-    <Compile Include="Persistence\StopDatabaseInitializer.cs" />
-    <Compile Include="Persistence\StopDbContext.cs" />
+    <Compile Include="Persistence\ScheduleSyncDatabaseBusyException.cs" />
+    <Compile Include="Persistence\ScheduleSyncDatabaseInitializer.cs" />
+    <Compile Include="Persistence\ScheduleSyncDatabaseMigrationRequiredException.cs" />
+    <Compile Include="Persistence\ScheduleSyncDbContext.cs" />
+    <Compile Include="Persistence\ScheduleSyncDbMigrationsConfiguration.cs" />
     <Compile Include="Persistence\StopGridItem.cs" />
     <Compile Include="Persistence\StopGroup.cs" />
     <Compile Include="Persistence\StopListSyncService.cs" />
