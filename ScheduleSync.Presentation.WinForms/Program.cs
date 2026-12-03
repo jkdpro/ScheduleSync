@@ -9,6 +9,8 @@ namespace ScheduleSync.Presentation.WinForms
 {
     internal static class Program
     {
+        // TODO: try adding ServiceProvider and DI to simplyfy code for forms and services
+
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
