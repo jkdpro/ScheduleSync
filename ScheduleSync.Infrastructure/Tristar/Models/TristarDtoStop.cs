@@ -20,7 +20,7 @@ namespace ScheduleSync.Infrastructure.Tristar.Models
         public string StopCode { get; set; }
 
         [DataMember(Name = "stopName")]
-        public string StopName { get; set; }
+        public string StopName { get; set;}
 
         [DataMember(Name = "stopDesc")]
         public string StopDescription { get; set; }

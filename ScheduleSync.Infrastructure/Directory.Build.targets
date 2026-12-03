@@ -1,0 +1,12 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'ScheduleSync.Infrastructure'">
+	<Reference Include="System.Data" />
+	<Reference Include="System.ComponentModel.DataAnnotations" />
+	<Reference Include="EntityFramework">
+	  <HintPath>$(MSBuildThisFileDirectory)..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+	</Reference>
+	<Reference Include="EntityFramework.SqlServer">
+	  <HintPath>$(MSBuildThisFileDirectory)..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+	</Reference>
+  </ItemGroup>
+</Project>

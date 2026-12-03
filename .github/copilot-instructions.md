@@ -6,6 +6,7 @@
   - getting publicly available public transport schedules and traffic info via API calls,
   - storing received data in a database,
   - displaying data in a user-friendly way.
+- The data processed by the application is in Polish. Use Polish culture for language-sensitive data comparisons and sorting, and Polish SQL Server collations where applicable. Keep protocol-defined formats culture-invariant when required by the API or data format.
 - The current iteration is a self-training solution. The main exercise areas are Windows Forms, C# asynchronous programming, API calls, and Entity Framework.
 
 ## Technical context

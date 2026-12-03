@@ -40,10 +40,25 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Persistence\Stop.cs" />
+    <Compile Include="Persistence\StopDatabaseBusyException.cs" />
+    <Compile Include="Persistence\StopDatabaseInitializer.cs" />
+    <Compile Include="Persistence\StopDbContext.cs" />
+    <Compile Include="Persistence\StopGridItem.cs" />
+    <Compile Include="Persistence\StopGroup.cs" />
+    <Compile Include="Persistence\StopListSyncService.cs" />
+    <Compile Include="Persistence\StopSnapshotValidationException.cs" />
+    <Compile Include="Persistence\StopStatus.cs" />
+    <Compile Include="Persistence\StopSyncResult.cs" />
+    <Compile Include="Persistence\TarifZone.cs" />
     <Compile Include="Tristar\Models\TristarDtoStop.cs" />
     <Compile Include="Tristar\TristarApiClient.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tristar\TristarApiException.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Directory.Build.targets" />
+    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'ScheduleSync.Presentation.WinForms'">
+	<Reference Include="EntityFramework.SqlServer">
+	  <HintPath>$(MSBuildThisFileDirectory)..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+	  <Private>true</Private>
+	</Reference>
+  </ItemGroup>
+</Project>
