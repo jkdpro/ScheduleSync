@@ -20,6 +20,11 @@ namespace ScheduleSync.Presentation.WinForms.Forms
             InitializeComponent();
         }
 
+        private bool ShowStopEditModal(Stop stop)
+        {
+            return false;
+        }
+
         private void StopsForm_Load(object sender, EventArgs e)
         {
             try
@@ -33,13 +38,23 @@ namespace ScheduleSync.Presentation.WinForms.Forms
             }
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)
+        private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
+            try
+            {
+                DataGridView grid = sender as DataGridView;
+                Stop stop = grid?.CurrentRow?.DataBoundItem as Stop;
+                if (stop == null)
+                {
+                    return;
+                }
 
-        }
-
-        private void textBox1_Validating(object sender, CancelEventArgs e)
-        {
+                this.ShowStopEditModal(stop);
+            }
+            catch (Exception ex)
+            {
+                Misc.AppHelper.HandleException(ex);
+            }
 
         }
     }
