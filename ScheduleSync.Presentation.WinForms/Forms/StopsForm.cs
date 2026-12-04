@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ScheduleSync.Infrastructure.Persistence;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +13,24 @@ namespace ScheduleSync.Presentation.WinForms.Forms
 {
     public partial class StopsForm : Form
     {
+        ScheduleSyncDbContext _ctx = new ScheduleSyncDbContext();
+
         public StopsForm()
         {
             InitializeComponent();
+        }
+
+        private void StopsForm_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                var stops = _ctx.Stops.AsNoTracking().ToList();
+                this.stopBindingSource.DataSource = stops;
+            }
+            catch (Exception ex)
+            {
+                Misc.AppHelper.HandleException(ex);
+            }
         }
     }
 }
