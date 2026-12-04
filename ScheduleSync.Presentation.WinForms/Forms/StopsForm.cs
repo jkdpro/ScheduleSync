@@ -32,5 +32,15 @@ namespace ScheduleSync.Presentation.WinForms.Forms
                 Misc.AppHelper.HandleException(ex);
             }
         }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox1_Validating(object sender, CancelEventArgs e)
+        {
+
+        }
     }
 }
