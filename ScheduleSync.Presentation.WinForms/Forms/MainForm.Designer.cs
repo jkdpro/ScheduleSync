@@ -30,8 +30,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             this.openStopsTestButton = new System.Windows.Forms.Button();
+            this.btnStops = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // openStopsTestButton
@@ -45,18 +45,33 @@
             this.openStopsTestButton.UseVisualStyleBackColor = true;
             this.openStopsTestButton.Click += new System.EventHandler(this.openStopsTestButton_Click);
             // 
+            // btnStops
+            // 
+            this.btnStops.Location = new System.Drawing.Point(24, 58);
+            this.btnStops.Name = "btnStops";
+            this.btnStops.Size = new System.Drawing.Size(176, 23);
+            this.btnStops.TabIndex = 1;
+            this.btnStops.Text = "Przystanki";
+            this.btnStops.UseVisualStyleBackColor = true;
+            this.btnStops.Click += new System.EventHandler(this.btnStops_Click);
+            // 
             // MainForm
             // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btnStops);
             this.Controls.Add(this.openStopsTestButton);
             this.Name = "MainForm";
             this.Text = "ScheduleSync";
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         #endregion
+
+        private System.Windows.Forms.Button btnStops;
     }
 }
 

@@ -24,5 +24,20 @@ namespace ScheduleSync.Presentation.WinForms.Forms
                 form.ShowDialog(this);
             }
         }
+
+        private void btnStops_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                StopsForm stopsForm = new StopsForm();
+                stopsForm.Show();
+            }
+            catch (Exception ex)
+            {
+               Misc.AppHelper.HandleException(ex);
+            }
+
+
+        }
     }
 }
