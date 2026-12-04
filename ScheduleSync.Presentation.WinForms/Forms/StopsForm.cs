@@ -13,7 +13,7 @@ namespace ScheduleSync.Presentation.WinForms.Forms
 {
     public partial class StopsForm : Form
     {
-//        ScheduleSyncDbContext _ctx = new ScheduleSyncDbContext();
+        ScheduleSyncDbContext _ctx = new ScheduleSyncDbContext();
 
         public StopsForm()
         {
@@ -24,10 +24,8 @@ namespace ScheduleSync.Presentation.WinForms.Forms
         {
             try
             {
-                /*
                 var stops = _ctx.Stops.AsNoTracking().ToList();
                 this.stopBindingSource.DataSource = stops;
-                */
             }
             catch (Exception ex)
             {
