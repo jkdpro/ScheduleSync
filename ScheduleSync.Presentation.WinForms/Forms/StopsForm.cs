@@ -22,15 +22,30 @@ namespace ScheduleSync.Presentation.WinForms.Forms
 
         private bool ShowStopEditModal(Stop stop)
         {
+            using (StopEditDialog dialog = new StopEditDialog())
+            {
+                dialog.StopId = stop.StopId;
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    this.RefreshStops();
+                    return true;
+                }
+            }
             return false;
+        }
+
+        private void RefreshStops()
+        {
+//            this.stopBindingSource.DataSource = null;
+            var stops = _ctx.Stops.AsNoTracking().ToList();
+            this.stopBindingSource.DataSource = stops;
         }
 
         private void StopsForm_Load(object sender, EventArgs e)
         {
             try
             {
-                var stops = _ctx.Stops.AsNoTracking().ToList();
-                this.stopBindingSource.DataSource = stops;
+                this.RefreshStops();
             }
             catch (Exception ex)
             {
