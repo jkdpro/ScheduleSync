@@ -40,5 +40,18 @@ namespace ScheduleSync.Presentation.WinForms.Forms
                 Misc.AppHelper.HandleException(ex);
             }
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                ctx.SaveChanges();
+                this.DialogResult = DialogResult.OK;
+            }
+            catch (Exception ex)
+            {
+                Misc.AppHelper.HandleException(ex);
+            }
+        }
     }
 }
