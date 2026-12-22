@@ -6,21 +6,21 @@ Purpose of the project is to create backend and frontend for accessing, caching 
 
 ## Architecture and deployment
 
-### Frontend
+### Application
 
-Frontend is Razor Pages consuming APIs provided by the Backend.
+The application targets .NET 11 and uses ASP.NET Core with Razor Pages. The frontend and backend are deployed together as one application to Vercel.
 
-### Backend
+In the first iteration, Razor Pages are the only client. They should use application services directly; HTTP API endpoints are not needed unless another client requires them. User accounts and ASP.NET Core Identity are out of scope initially.
 
-Backend is modern .NET API and PostgreSQL.
-Backend uses EF to handle database.
-Best practices regarding safety and authentication need to be implemented.
-Backend needs to be ready to serve other frontends (mobile application may be added in further versions).
+Future JavaScript or mobile clients may use API endpoints. If those clients do not require login, the API cannot be reliably restricted to only first-party clients; rate limiting does not make an API private. Revisit API access controls when adding those clients.
 
 ### Deployment
 
-Development uses local docker containers.
-Test version is deployed against Vercel free tier.
+Development uses local Docker containers. Vercel is the required hosting platform for the application; deploy the ASP.NET Core app using a .NET 11 container image.
+
+Use Neon for managed PostgreSQL, integrated with Vercel. Use separate Neon branches for preview/test and production environments. Use Entity Framework Core for database access.
+
+The first iteration refreshes Tristar data manually. A daily scheduled refresh is acceptable in a later iteration; data freshness requirements are not yet defined.
 
 ## Resources
 
