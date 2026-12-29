@@ -26,6 +26,10 @@ Use Entity Framework Core for database access.
 
 Caching and freshness requirements vary by entity and will be defined in the relevant work scopes.
 
+## Repository structure
+
+Keep the .NET solution and projects under `dotnet/` at the repository root. Use one solution for the frontend, backend, combined host, and test projects. Place application projects under `dotnet/src/` and test projects under `dotnet/tests/`.
+
 ## Resources
 
 We are basing on a previous project [ScheduleSyncWinForms](https://github.com/jkdpro/ScheduleSyncWinForms).
