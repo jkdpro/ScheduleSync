@@ -1,0 +1,4 @@
+services:
+  dotnet:
+    build:
+      context: ./dotnet

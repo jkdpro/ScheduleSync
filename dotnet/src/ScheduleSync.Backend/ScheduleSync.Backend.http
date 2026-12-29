@@ -1,0 +1,4 @@
+@baseUrl = http://localhost:8081
+
+### Backend stub status
+GET {{baseUrl}}/api/status

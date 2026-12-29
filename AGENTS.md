@@ -44,7 +44,7 @@ Repository-wide conventions: TBD. Place area-specific conventions in targeted in
 
 Run builds and tests in containers. Database-backed tests must use an isolated test database or container.
 
-Document the exact build, test, and startup commands once the container configuration exists and the commands have been verified.
+The verified container build, test, and stub startup commands are documented in [README.md](./README.md). Document combined application and PostgreSQL startup commands once their container configuration exists and the commands have been verified.
 
 Additional project-specific workflow guidance will be defined as the project develops.
 

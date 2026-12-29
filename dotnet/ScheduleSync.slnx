@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ScheduleSync.Backend/ScheduleSync.Backend.csproj" />
+    <Project Path="src/ScheduleSync.Frontend/ScheduleSync.Frontend.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ScheduleSync.Tests/ScheduleSync.Tests.csproj" />
+  </Folder>
+</Solution>
