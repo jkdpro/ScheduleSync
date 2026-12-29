@@ -19,12 +19,12 @@ User accounts are out of scope initially. Keep the design extensible for future 
 ### Deployment
 
 - **Development:** Run the application and PostgreSQL in local Docker containers.
-- **Test:** Deploy the combined ASP.NET Core application to Vercel in a single .NET 11 container, with Neon as the managed PostgreSQL provider. Validate that frontend-to-backend HTTP calls work within this deployment and monitor Vercel and Auth0 free-tier usage. Keep Test data isolated from Production data using separate Neon branches.
+- **Test:** Deploy the combined ASP.NET Core application to Vercel in a single .NET 11 container, with Neon as the managed PostgreSQL provider. Validate that frontend-to-backend HTTP calls work within this deployment and monitor Vercel and Auth0 free-tier usage. Keep Test data isolated from Production data; if Production also uses Neon, use separate branches.
 - **Production:** Hosting platform, database configuration, and deployment process are not yet decided.
 
 Use Entity Framework Core for database access.
 
-The first iteration refreshes Tristar data manually. A daily scheduled refresh is acceptable in a later iteration; data freshness requirements are not yet defined.
+The first iteration refreshes Tristar data manually without requiring user login; the triggering mechanism will be clarified later. Frontend-to-backend calls still require Auth0 machine-to-machine authentication. A daily scheduled refresh is acceptable in a later iteration; data freshness requirements are not yet defined.
 
 ## Resources
 
