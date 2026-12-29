@@ -8,16 +8,18 @@ Purpose of the project is to create backend and frontend for accessing, caching 
 
 ### Application
 
-The application targets .NET 11 and uses ASP.NET Core with Razor Pages. For the Test stage, the frontend and backend are deployed together as one application.
+The application targets .NET 11 and uses ASP.NET Core with Razor Pages. Keep the frontend and backend in separate .NET projects with an HTTP API boundary. For the Test stage, host them together in one ASP.NET Core application and container.
 
-In the first iteration, Razor Pages are the only client. They should use application services directly; HTTP API endpoints are not needed unless another client requires them. User accounts and ASP.NET Core Identity are out of scope initially.
+In the first iteration, Razor Pages are the only client and access backend functionality through HTTP API endpoints. Design the projects and deployment so they can be deployed and scaled independently in the future.
 
-Future JavaScript or mobile clients may use API endpoints. If those clients do not require login, the API cannot be reliably restricted to only first-party clients; rate limiting does not make an API private. Revisit API access controls when adding those clients.
+Use Auth0's free tier for machine-to-machine authentication of server-to-server API calls. The backend must validate access tokens and enforce permissions on protected endpoints. Keep client credentials on the server; do not expose them to browsers or mobile apps. Reuse valid tokens to limit issuance, accounting for serverless instance restarts and scaling. Keep authentication configuration and API authorization separate from application logic so Auth0 can be replaced by another provider or a self-hosted identity service if free-tier allowances become a problem.
+
+User accounts are out of scope initially. Keep the design extensible for future user login via OpenID Connect, including in Razor Pages, and for future SPA or mobile clients using a backend-for-frontend (BFF). Distinguish user identity and authorization from the BFF's machine identity. If future clients do not require login, a public BFF cannot reliably be restricted to only first-party clients; rate limiting does not make it private.
 
 ### Deployment
 
 - **Development:** Run the application and PostgreSQL in local Docker containers.
-- **Test:** Deploy the combined ASP.NET Core application to Vercel using a .NET 11 container image, with Neon as the managed PostgreSQL provider. Keep Test data isolated from Production data using separate Neon branches.
+- **Test:** Deploy the combined ASP.NET Core application to Vercel in a single .NET 11 container, with Neon as the managed PostgreSQL provider. Validate that frontend-to-backend HTTP calls work within this deployment and monitor Vercel and Auth0 free-tier usage. Keep Test data isolated from Production data using separate Neon branches.
 - **Production:** Hosting platform, database configuration, and deployment process are not yet decided.
 
 Use Entity Framework Core for database access.
