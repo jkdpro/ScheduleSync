@@ -46,3 +46,5 @@ Run builds and tests in containers. Database-backed tests must use an isolated t
 
 Document the exact build, test, and startup commands once the container configuration exists and the commands have been verified.
 
+Additional project-specific workflow guidance will be defined as the project develops.
+
