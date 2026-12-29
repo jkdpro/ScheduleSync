@@ -36,7 +36,9 @@ They will be copied to current project (with possible reorganization of md files
 Also first iteration of db structure design is done in ScheduleSyncWinForms.
 It is to be ported inside our project. Specific guidelines will be provided ad hoc.
 
-Resources regarding code conventions will be provided following usual Github Copilot md file conventions - TBD.
+## Code conventions
+
+Repository-wide conventions: TBD. Place area-specific conventions in targeted instruction files.
 
 ## Workflow
 
