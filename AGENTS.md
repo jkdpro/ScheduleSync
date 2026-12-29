@@ -32,13 +32,9 @@ Keep the .NET solution and projects under `dotnet/` at the repository root. Use 
 
 ## Resources
 
-We are basing on a previous project [ScheduleSyncWinForms](https://github.com/jkdpro/ScheduleSyncWinForms).
+The [Tristar resources](./docs/resources/tristar/) were copied from the previous [ScheduleSyncWinForms](https://github.com/jkdpro/ScheduleSyncWinForms) project. Findings about its implementation describe that project and may not apply to ScheduleSync.
 
-There are Tristar-related resources available in [tristar directory](https://github.com/jkdpro/ScheduleSyncWinForms/tree/master/docs/resources/tristar). 
-They will be copied to current project (with possible reorganization of md files).
-
-Also first iteration of db structure design is done in ScheduleSyncWinForms.
-It is to be ported inside our project. Specific guidelines will be provided ad hoc.
+Use the previous project's [database design](https://github.com/jkdpro/ScheduleSyncWinForms/tree/master/ScheduleSync.Infrastructure/Persistence) as an auxiliary reference when designing the current database; adapt and refine it as needed.
 
 ## Code conventions
 
