@@ -24,7 +24,7 @@ User accounts are out of scope initially. Keep the design extensible for future 
 
 Use Entity Framework Core for database access.
 
-The first iteration refreshes Tristar data manually without requiring user login; the triggering mechanism will be clarified later. Frontend-to-backend calls still require Auth0 machine-to-machine authentication. A daily scheduled refresh is acceptable in a later iteration; data freshness requirements are not yet defined.
+Caching and freshness requirements vary by entity and will be defined in the relevant work scopes.
 
 ## Resources
 
