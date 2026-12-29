@@ -42,6 +42,7 @@ Repository-wide conventions: TBD. Place area-specific conventions in targeted in
 
 ## Workflow
 
-TBD
- 
+Run builds and tests in containers. Database-backed tests must use an isolated test database or container.
+
+Document the exact build, test, and startup commands once the container configuration exists and the commands have been verified.
 
