@@ -1,15 +1,16 @@
-namespace ScheduleSync.Backend;
+namespace ScheduleSync.Backend.Api;
 
-public class Program
+public static class BackendExtensions
 {
-    public static void Main(string[] args)
+    public static IServiceCollection AddBackend(this IServiceCollection services)
     {
-        var builder = WebApplication.CreateBuilder(args);
-        builder.Services.AddOpenApi();
-        builder.Services.AddProblemDetails();
+        services.AddOpenApi();
+        services.AddProblemDetails();
+        return services;
+    }
 
-        var app = builder.Build();
-
+    public static WebApplication MapBackend(this WebApplication app)
+    {
         app.UseExceptionHandler();
         app.UseStatusCodePages();
 
@@ -24,6 +25,6 @@ public class Program
             .WithSummary("Get the backend stub status")
             .WithDescription("Returns a placeholder response while the backend is being developed.");
 
-        app.Run();
+        return app;
     }
 }

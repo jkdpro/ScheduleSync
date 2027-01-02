@@ -30,6 +30,8 @@ Caching and freshness requirements vary by entity and will be defined in the rel
 
 Keep the .NET solution and projects under `dotnet/` at the repository root. Use one solution for the frontend, backend, combined host, and test projects. Place application projects under `dotnet/src/` and test projects under `dotnet/tests/`.
 
+Name projects and their root namespaces by role and technology: `ScheduleSync.Backend.Api`, `ScheduleSync.Frontend.RazorPages`, `ScheduleSync.Host.Combined`, and `ScheduleSync.IntegrationTests`.
+
 ## Resources
 
 The [Tristar resources](./docs/resources/tristar/) were copied from the previous [ScheduleSyncWinForms](https://github.com/jkdpro/ScheduleSyncWinForms) project. Findings about its implementation describe that project and may not apply to ScheduleSync.
@@ -44,7 +46,7 @@ Repository-wide conventions: TBD. Place area-specific conventions in targeted in
 
 Run builds and tests in containers. Database-backed tests must use an isolated test database or container.
 
-The verified container build, test, and stub startup commands are documented in [README.md](./README.md). Document combined application and PostgreSQL startup commands once their container configuration exists and the commands have been verified.
+The verified container build, test, and development startup commands are documented in [README.md](./README.md).
 
 Additional project-specific workflow guidance will be defined as the project develops.
 

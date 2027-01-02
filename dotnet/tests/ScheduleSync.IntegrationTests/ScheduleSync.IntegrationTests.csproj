@@ -19,8 +19,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\ScheduleSync.Frontend\ScheduleSync.Frontend.csproj" />
-    <ProjectReference Include="..\..\src\ScheduleSync.Backend\ScheduleSync.Backend.csproj" />
+    <ProjectReference Include="..\..\src\ScheduleSync.Frontend.RazorPages\ScheduleSync.Frontend.RazorPages.csproj" />
+    <ProjectReference Include="..\..\src\ScheduleSync.Backend.Api\ScheduleSync.Backend.Api.csproj" />
+    <ProjectReference Include="..\..\src\ScheduleSync.Host.Combined\ScheduleSync.Host.Combined.csproj" />
   </ItemGroup>
 
 </Project>

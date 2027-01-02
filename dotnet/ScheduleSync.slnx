@@ -1,9 +1,10 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/ScheduleSync.Backend/ScheduleSync.Backend.csproj" />
-    <Project Path="src/ScheduleSync.Frontend/ScheduleSync.Frontend.csproj" />
+    <Project Path="src/ScheduleSync.Backend.Api/ScheduleSync.Backend.Api.csproj" />
+    <Project Path="src/ScheduleSync.Frontend.RazorPages/ScheduleSync.Frontend.RazorPages.csproj" />
+    <Project Path="src/ScheduleSync.Host.Combined/ScheduleSync.Host.Combined.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/ScheduleSync.Tests/ScheduleSync.Tests.csproj" />
+    <Project Path="tests/ScheduleSync.IntegrationTests/ScheduleSync.IntegrationTests.csproj" />
   </Folder>
 </Solution>
